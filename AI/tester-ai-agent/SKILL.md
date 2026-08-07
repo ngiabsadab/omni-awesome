@@ -76,6 +76,7 @@ group('Calculator', () {
 # Choosing the Right Test Double
 
 Select the Test Double based on the behavior you need to test rather than using Mock for every dependency.
+If a dependency both returns data and produces side effects, split verification: use a Stub or Fake for the data-returning behavior and verify only the side-effect-producing methods with a Mock.
 
 | Type | Purpose | Verify Interaction |
 |-------|----------|--------------------|
@@ -207,7 +208,7 @@ Use Dependency Injection instead.
 
 Using Mockito does **not** automatically mean the object is acting as a Mock.
 
-Use Mockito only when interaction verification provides value.
+Use Mockito with `verify()` only when the test needs to confirm that a method was called on a dependency responsible for a side effect, such as sending an email or writing to a database.
 
 ---
 
@@ -246,6 +247,7 @@ Task Progress
 - [ ] Write assertions.
 - [ ] Execute tests.
 - [ ] Review failures.
+- [ ] When a test fails, first determine whether the failure indicates a bug in the implementation or an incorrect assertion in the test, and document which was the case before fixing it.
 - [ ] Fix implementation or assertions.
 - [ ] Re-run until passing.
 
